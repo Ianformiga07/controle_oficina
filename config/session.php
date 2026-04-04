@@ -13,10 +13,24 @@ function autenticado() {
     return isset($_SESSION['usuario_id']);
 }
 
+// Verifica se é admin
+function isAdmin() {
+    return isset($_SESSION['usuario_perfil']) && $_SESSION['usuario_perfil'] === 'admin';
+}
+
 // Redireciona para login se não estiver logado
 function requerLogin() {
     if (!autenticado()) {
         header('Location: /oficina_ac/login.php');
+        exit;
+    }
+}
+
+// Redireciona com erro se não for admin
+function requerAdmin() {
+    requerLogin();
+    if (!isAdmin()) {
+        header('Location: /oficina_ac/pages/vendas.php?erro=acesso_negado');
         exit;
     }
 }

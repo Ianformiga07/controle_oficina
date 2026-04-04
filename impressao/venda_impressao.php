@@ -36,31 +36,31 @@ $itens = $conn->query("SELECT i.*, p.nome as peca_nome, p.codigo FROM itens_vend
 
     <!-- Botões (não imprimem) -->
     <div class="no-print flex gap-3 mb-6">
-        <button onclick="window.print()" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#2563eb;">🖨️ Imprimir</button>
-        <button onclick="window.close()" class="px-5 py-2 rounded-lg text-gray-700 text-sm font-medium border">Fechar</button>
+        <button onclick="window.print()" class="px-5 py-2 rounded-lg text-white text-sm font-medium" style="background:#2563eb;"><i class="fa-solid fa-print"></i> Imprimir</button>
+        <button onclick="window.close()" class="px-5 py-2 rounded-lg text-slate-500 text-sm font-medium border">Fechar</button>
     </div>
 
     <!-- Cabeçalho -->
     <div class="flex items-start justify-between mb-8 pb-6 border-b-2 border-gray-800">
         <div>
             <div class="font-display text-4xl font-bold tracking-wider">OFICINA<span style="color:#2563eb;">AC</span></div>
-            <div class="text-sm text-gray-500 mt-1">Sistema de Controle de Estoque</div>
+            <div class="text-sm text-slate-500 mt-1">Sistema de Controle de Estoque</div>
         </div>
         <div class="text-right">
             <div class="font-display text-2xl font-bold">NOTA DE VENDA</div>
-            <div class="text-gray-500 text-sm">#<?= str_pad($venda['id'], 5, '0', STR_PAD_LEFT) ?></div>
-            <div class="text-gray-500 text-sm"><?= date('d/m/Y H:i', strtotime($venda['criado_em'])) ?></div>
+            <div class="text-slate-500 text-sm">#<?= str_pad($venda['id'], 5, '0', STR_PAD_LEFT) ?></div>
+            <div class="text-slate-500 text-sm"><?= date('d/m/Y H:i', strtotime($venda['criado_em'])) ?></div>
         </div>
     </div>
 
     <!-- Dados -->
     <div class="grid grid-cols-2 gap-4 mb-6 text-sm">
         <div>
-            <span class="text-gray-500 text-xs uppercase">Cliente</span>
+            <span class="text-slate-500 text-xs uppercase">Cliente</span>
             <div class="font-medium"><?= htmlspecialchars($venda['cliente'] ?: 'Não informado') ?></div>
         </div>
         <div>
-            <span class="text-gray-500 text-xs uppercase">Vendedor</span>
+            <span class="text-slate-500 text-xs uppercase">Vendedor</span>
             <div class="font-medium"><?= htmlspecialchars($venda['vendedor']) ?></div>
         </div>
     </div>
@@ -79,7 +79,7 @@ $itens = $conn->query("SELECT i.*, p.nome as peca_nome, p.codigo FROM itens_vend
         <tbody>
         <?php while ($item = $itens->fetch_assoc()): ?>
         <tr>
-            <td class="text-xs text-gray-500 font-mono"><?= htmlspecialchars($item['codigo']) ?></td>
+            <td class="text-xs text-slate-500 font-mono"><?= htmlspecialchars($item['codigo']) ?></td>
             <td><?= htmlspecialchars($item['peca_nome']) ?></td>
             <td class="text-center"><?= $item['quantidade'] ?></td>
             <td class="text-right"><?= formatarDinheiro($item['valor_unitario']) ?></td>
@@ -100,7 +100,7 @@ $itens = $conn->query("SELECT i.*, p.nome as peca_nome, p.codigo FROM itens_vend
     </div>
 
     <!-- Rodapé -->
-    <div class="border-t pt-4 text-center text-xs text-gray-400">
+    <div class="border-t pt-4 text-center text-xs text-slate-500">
         <p>Obrigado pela preferência! · OficinaAC · <?= date('Y') ?></p>
     </div>
 </body>

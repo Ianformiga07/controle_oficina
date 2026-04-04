@@ -118,24 +118,24 @@ include '../includes/header.php';
 <div class="card rounded-xl p-4 mb-6">
     <form method="GET" class="flex flex-wrap gap-3 items-end">
         <div>
-            <label class="block text-xs text-gray-500 mb-1">Data inicial</label>
+            <label class="block text-xs text-slate-500 mb-1">Data inicial</label>
             <input type="date" name="data_ini" value="<?= $dataIni ?>" class="px-3 py-2 rounded-lg text-sm">
         </div>
         <div>
-            <label class="block text-xs text-gray-500 mb-1">Data final</label>
+            <label class="block text-xs text-slate-500 mb-1">Data final</label>
             <input type="date" name="data_fim" value="<?= $dataFim ?>" class="px-3 py-2 rounded-lg text-sm">
         </div>
         <button type="submit" class="btn-primary px-5 py-2 rounded-lg text-sm text-white font-medium">Filtrar</button>
         <div class="flex gap-2 ml-auto">
             <a href="?data_ini=<?= $dataIni ?>&data_fim=<?= $dataFim ?>&exportar=vendas"
-               class="px-4 py-2 rounded-lg text-sm text-green-400 hover:text-green-300 font-medium flex items-center gap-1"
-               style="background:#0f1117; border:1px solid #2a2d3a;">
-                📥 Exportar Vendas CSV
+               class="px-4 py-2 rounded-lg text-sm text-green-600 hover:text-green-800 font-medium flex items-center gap-1"
+               style="background:#f0f6ff; border:1px solid #c0d8ef;">
+                <i class="fa-solid fa-file-arrow-down"></i> Exportar Vendas CSV
             </a>
             <a href="?exportar=estoque"
-               class="px-4 py-2 rounded-lg text-sm text-blue-400 hover:text-blue-300 font-medium flex items-center gap-1"
-               style="background:#0f1117; border:1px solid #2a2d3a;">
-                📥 Exportar Estoque CSV
+               class="px-4 py-2 rounded-lg text-sm text-blue-600 hover:text-blue-800 font-medium flex items-center gap-1"
+               style="background:#f0f6ff; border:1px solid #c0d8ef;">
+                <i class="fa-solid fa-file-arrow-down"></i> Exportar Estoque CSV
             </a>
         </div>
     </form>
@@ -144,36 +144,36 @@ include '../includes/header.php';
 <!-- Cards de resumo do período -->
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
     <div class="card rounded-xl p-5">
-        <div class="text-2xl mb-2">🛒</div>
-        <div class="font-display text-3xl font-bold text-white"><?= $resumo['total_vendas'] ?></div>
-        <div class="text-xs text-gray-500 mt-1">Vendas no período</div>
+        <div class="text-2xl mb-2"><i class="fa-solid fa-cart-shopping"></i></div>
+        <div class="font-display text-3xl font-bold text-slate-800"><?= $resumo['total_vendas'] ?></div>
+        <div class="text-xs text-slate-500 mt-1">Vendas no período</div>
     </div>
     <div class="card rounded-xl p-5">
-        <div class="text-2xl mb-2">💰</div>
+        <div class="text-2xl mb-2"><i class="fa-solid fa-cash-register"></i></div>
         <div class="font-display text-xl font-bold text-green-400"><?= formatarDinheiro($resumo['faturamento']) ?></div>
-        <div class="text-xs text-gray-500 mt-1">Faturamento total</div>
+        <div class="text-xs text-slate-500 mt-1">Faturamento total</div>
     </div>
     <div class="card rounded-xl p-5">
-        <div class="text-2xl mb-2">📊</div>
+        <div class="text-2xl mb-2"><i class="fa-solid fa-chart-pie"></i></div>
         <div class="font-display text-xl font-bold text-blue-400"><?= formatarDinheiro($resumo['ticket_medio']) ?></div>
-        <div class="text-xs text-gray-500 mt-1">Ticket médio</div>
+        <div class="text-xs text-slate-500 mt-1">Ticket médio</div>
     </div>
     <div class="card rounded-xl p-5">
-        <div class="text-2xl mb-2">📦</div>
-        <div class="font-display text-2xl font-bold text-white">
+        <div class="text-2xl mb-2"><i class="fa-solid fa-boxes-stacked"></i></div>
+        <div class="font-display text-2xl font-bold text-slate-800">
             <span class="text-green-400">+<?= $entradas ?></span> /
             <span class="text-red-400">-<?= $saidas ?></span>
         </div>
-        <div class="text-xs text-gray-500 mt-1">Entradas / Saídas</div>
+        <div class="text-xs text-slate-500 mt-1">Entradas / Saídas</div>
     </div>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
     <!-- Gráfico de vendas por dia -->
     <div class="card rounded-xl p-5">
-        <h2 class="font-display text-lg font-bold text-white mb-4">📈 Vendas por Dia</h2>
+        <h2 class="font-display text-lg font-bold text-slate-800 mb-4"><i class="fa-solid fa-chart-line"></i> Vendas por Dia</h2>
         <?php if (empty($diasLabels)): ?>
-        <div class="text-center text-gray-600 py-12 text-sm">Nenhuma venda no período selecionado.</div>
+        <div class="text-center text-slate-500 py-12 text-sm">Nenhuma venda no período selecionado.</div>
         <?php else: ?>
         <canvas id="graficoVendas" height="200"></canvas>
         <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
@@ -196,8 +196,8 @@ include '../includes/header.php';
                 responsive: true,
                 plugins: { legend: { labels: { color: '#9ca3af' } } },
                 scales: {
-                    x: { ticks: { color: '#6b7280' }, grid: { color: '#1e2130' } },
-                    y: { ticks: { color: '#6b7280', callback: v => 'R$ ' + v.toFixed(0) }, grid: { color: '#1e2130' } }
+                    x: { ticks: { color: '#6b7280' }, grid: { color: '#e2eef9' } },
+                    y: { ticks: { color: '#6b7280', callback: v => 'R$ ' + v.toFixed(0) }, grid: { color: '#e2eef9' } }
                 }
             }
         });
@@ -207,10 +207,10 @@ include '../includes/header.php';
 
     <!-- Top peças vendidas -->
     <div class="card rounded-xl overflow-hidden">
-        <div class="px-5 py-4 border-b" style="border-color:#2a2d3a;">
-            <h2 class="font-display text-lg font-bold text-white">🏆 Top Peças Vendidas</h2>
+        <div class="px-5 py-4 border-b" style="border-color:#d1e3f5;">
+            <h2 class="font-display text-lg font-bold text-slate-800"><i class="fa-solid fa-trophy"></i> Top Peças Vendidas</h2>
         </div>
-        <div class="divide-y" style="divide-color:#1e2130;">
+        <div class="divide-y" style="divide-color:#e2eef9;">
         <?php
         $rank = 1;
         $topArr = [];
@@ -221,21 +221,21 @@ include '../includes/header.php';
         <div class="px-5 py-3">
             <div class="flex items-center justify-between mb-1">
                 <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-gray-600 w-5">#<?= $rank++ ?></span>
-                    <span class="text-sm text-gray-300"><?= htmlspecialchars($tp['nome']) ?></span>
+                    <span class="text-xs font-bold text-slate-500 w-5">#<?= $rank++ ?></span>
+                    <span class="text-sm text-slate-600"><?= htmlspecialchars($tp['nome']) ?></span>
                 </div>
                 <div class="text-right">
-                    <span class="text-sm font-bold text-white"><?= $tp['total_qty'] ?> un</span>
-                    <span class="text-xs text-gray-600 ml-2"><?= formatarDinheiro($tp['total_valor']) ?></span>
+                    <span class="text-sm font-bold text-slate-800"><?= $tp['total_qty'] ?> un</span>
+                    <span class="text-xs text-slate-500 ml-2"><?= formatarDinheiro($tp['total_valor']) ?></span>
                 </div>
             </div>
-            <div class="w-full rounded-full h-1" style="background:#1e2130;">
+            <div class="w-full rounded-full h-1" style="background:#e8f1fb;">
                 <div class="h-1 rounded-full" style="background:#2563eb; width:<?= round(($tp['total_qty']/$maxQty)*100) ?>%"></div>
             </div>
         </div>
         <?php endforeach; ?>
         <?php if (empty($topArr)): ?>
-        <div class="px-5 py-8 text-center text-gray-600 text-sm">Nenhuma venda no período.</div>
+        <div class="px-5 py-8 text-center text-slate-500 text-sm">Nenhuma venda no período.</div>
         <?php endif; ?>
         </div>
     </div>
@@ -243,18 +243,18 @@ include '../includes/header.php';
 
 <!-- Estoque atual completo -->
 <div class="card rounded-xl overflow-hidden">
-    <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:#2a2d3a;">
-        <h2 class="font-display text-lg font-bold text-white">📦 Posição de Estoque Atual</h2>
+    <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color:#d1e3f5;">
+        <h2 class="font-display text-lg font-bold text-slate-800"><i class="fa-solid fa-boxes-stacked"></i> Posição de Estoque Atual</h2>
         <?php
         $valTotal = $conn->query('SELECT COALESCE(SUM(quantidade*valor_venda),0) as v, COALESCE(SUM(quantidade*valor_compra),0) as c FROM pecas')->fetch_assoc();
         ?>
         <div class="flex gap-6 text-sm">
             <div class="text-right">
-                <div class="text-xs text-gray-500">Valor de Compra</div>
-                <div class="font-bold text-gray-300"><?= formatarDinheiro($valTotal['c']) ?></div>
+                <div class="text-xs text-slate-500">Valor de Compra</div>
+                <div class="font-bold text-slate-600"><?= formatarDinheiro($valTotal['c']) ?></div>
             </div>
             <div class="text-right">
-                <div class="text-xs text-gray-500">Valor de Venda</div>
+                <div class="text-xs text-slate-500">Valor de Venda</div>
                 <div class="font-bold text-green-400"><?= formatarDinheiro($valTotal['v']) ?></div>
             </div>
         </div>
@@ -262,7 +262,7 @@ include '../includes/header.php';
     <div class="overflow-x-auto">
     <table class="w-full text-sm">
         <thead>
-            <tr class="text-left text-xs text-gray-500 uppercase tracking-wider">
+            <tr class="text-left text-xs text-slate-500 uppercase tracking-wider">
                 <th class="px-5 py-3">Código</th>
                 <th class="px-5 py-3">Peça</th>
                 <th class="px-5 py-3 text-center">Qtd</th>
@@ -279,22 +279,22 @@ include '../includes/header.php';
         while ($p = $todasPecas->fetch_assoc()):
         ?>
         <tr>
-            <td class="px-5 py-3 font-mono text-xs text-gray-500"><?= htmlspecialchars($p['codigo']) ?></td>
-            <td class="px-5 py-3 text-gray-200"><?= htmlspecialchars($p['nome']) ?></td>
-            <td class="px-5 py-3 text-center font-bold <?= $p['quantidade']==0?'text-red-400':($p['quantidade']<=$p['estoque_minimo']?'text-yellow-400':'text-white') ?>">
+            <td class="px-5 py-3 font-mono text-xs text-slate-500"><?= htmlspecialchars($p['codigo']) ?></td>
+            <td class="px-5 py-3 text-slate-700"><?= htmlspecialchars($p['nome']) ?></td>
+            <td class="px-5 py-3 text-center font-bold <?= $p['quantidade']==0?'text-red-400':($p['quantidade']<=$p['estoque_minimo']?'text-yellow-400':'text-slate-800') ?>">
                 <?= $p['quantidade'] ?>
             </td>
-            <td class="px-5 py-3 text-center text-gray-600"><?= $p['estoque_minimo'] ?></td>
-            <td class="px-5 py-3 text-right text-gray-400"><?= formatarDinheiro($p['valor_compra']) ?></td>
-            <td class="px-5 py-3 text-right text-gray-300"><?= formatarDinheiro($p['valor_venda']) ?></td>
+            <td class="px-5 py-3 text-center text-slate-400"><?= $p['estoque_minimo'] ?></td>
+            <td class="px-5 py-3 text-right text-slate-500"><?= formatarDinheiro($p['valor_compra']) ?></td>
+            <td class="px-5 py-3 text-right text-slate-600"><?= formatarDinheiro($p['valor_venda']) ?></td>
             <td class="px-5 py-3 text-right text-green-400 font-medium"><?= formatarDinheiro($p['quantidade'] * $p['valor_venda']) ?></td>
             <td class="px-5 py-3 text-center">
                 <?php if ($p['quantidade']==0): ?>
-                <span class="px-2 py-0.5 rounded text-xs bg-red-900 text-red-400">Sem estoque</span>
+                <span class="px-2 py-0.5 rounded text-xs bg-red-100 text-red-700">Sem estoque</span>
                 <?php elseif ($p['quantidade']<=$p['estoque_minimo']): ?>
-                <span class="px-2 py-0.5 rounded text-xs bg-yellow-900 text-yellow-400">Baixo</span>
+                <span class="px-2 py-0.5 rounded text-xs bg-yellow-100 text-yellow-700">Baixo</span>
                 <?php else: ?>
-                <span class="px-2 py-0.5 rounded text-xs bg-green-900 text-green-400">OK</span>
+                <span class="px-2 py-0.5 rounded text-xs bg-green-100 text-green-700">OK</span>
                 <?php endif; ?>
             </td>
         </tr>

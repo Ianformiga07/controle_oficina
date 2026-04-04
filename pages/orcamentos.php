@@ -77,21 +77,29 @@ include '../includes/header.php';
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
     <!-- Formulário -->
     <div class="card rounded-xl p-6">
-        <h2 class="font-display text-xl font-bold text-white mb-5">📝 Novo Orçamento</h2>
+        <h2 class="font-display text-xl font-bold text-slate-800 mb-5"><i class="fa-solid fa-file-invoice-dollar"></i> Novo Orçamento</h2>
         <form method="POST" id="formOrc">
             <input type="hidden" name="finalizar_orcamento" value="1">
             <div class="mb-4">
-                <label class="block text-xs text-gray-500 mb-1">Nome do Cliente *</label>
-                <input type="text" name="cliente" class="w-full px-3 py-2 rounded-lg text-sm" placeholder="Nome do cliente..." required>
+                <label class="block text-xs text-slate-500 mb-1">
+                    <i class="fa-solid fa-user mr-1 text-blue-400"></i>Cliente *
+                    <span class="text-slate-400 font-normal">(busca ou nome livre)</span>
+                </label>
+                <div class="autocomplete-wrap">
+                    <input type="text" id="inputClienteOrc" name="cliente"
+                        class="w-full px-3 py-2 rounded-lg text-sm"
+                        placeholder="Digite o nome ou telefone do cliente..."
+                        autocomplete="off" required>
+                </div>
             </div>
             <div class="mb-4">
-                <label class="block text-xs text-gray-500 mb-1">Observação</label>
+                <label class="block text-xs text-slate-500 mb-1">Observação</label>
                 <textarea name="observacao" rows="2" class="w-full px-3 py-2 rounded-lg text-sm" placeholder="Observações adicionais..."></textarea>
             </div>
 
             <!-- Add item -->
-            <div class="p-4 rounded-lg mb-4" style="background:#0f1117; border:1px solid #2a2d3a;">
-                <div class="text-xs text-gray-500 mb-2 font-medium">ADICIONAR ITEM</div>
+            <div class="p-4 rounded-lg mb-4" style="background:#f0f6ff; border:1px solid #c0d8ef;">
+                <div class="text-xs text-slate-500 mb-2 font-medium">ADICIONAR ITEM</div>
                 <div class="grid grid-cols-3 gap-2">
                     <select id="oSelPeca" class="col-span-3 px-3 py-2 rounded-lg text-sm" onchange="oPreencherValor()">
                         <option value="">-- Selecione a peça --</option>
@@ -109,12 +117,12 @@ include '../includes/header.php';
 
             <!-- Itens -->
             <div id="oListaItens" class="mb-4 space-y-2">
-                <div id="oSemItens" class="text-center text-gray-600 text-sm py-4">Nenhum item adicionado</div>
+                <div id="oSemItens" class="text-center text-slate-500 text-sm py-4">Nenhum item adicionado</div>
             </div>
 
             <!-- Total -->
-            <div class="flex items-center justify-between p-4 rounded-lg mb-4" style="background:#0f1117; border:1px solid #2a2d3a;">
-                <span class="font-display text-lg font-bold text-white">TOTAL ESTIMADO</span>
+            <div class="flex items-center justify-between p-4 rounded-lg mb-4" style="background:#f0f6ff; border:1px solid #c0d8ef;">
+                <span class="font-display text-lg font-bold text-slate-800">TOTAL ESTIMADO</span>
                 <span id="oTotal" class="font-display text-2xl font-bold text-blue-400">R$ 0,00</span>
             </div>
 
@@ -129,23 +137,23 @@ include '../includes/header.php';
 
     <!-- Lista -->
     <div class="card rounded-xl overflow-hidden">
-        <div class="px-5 py-4 border-b" style="border-color:#2a2d3a;">
-            <h2 class="font-display text-lg font-bold text-white">Orçamentos Recentes</h2>
+        <div class="px-5 py-4 border-b" style="border-color:#d1e3f5;">
+            <h2 class="font-display text-lg font-bold text-slate-800">Orçamentos Recentes</h2>
         </div>
-        <div class="divide-y overflow-y-auto" style="divide-color:#1e2130; max-height:520px;">
+        <div class="divide-y overflow-y-auto" style="divide-color:#e2eef9; max-height:520px;">
         <?php while ($o = $orcamentos->fetch_assoc()): ?>
         <div class="flex items-center justify-between px-5 py-3">
             <div>
-                <div class="text-sm text-gray-300">
-                    <span class="text-gray-500 text-xs">#<?= $o['id'] ?></span>
+                <div class="text-sm text-slate-600">
+                    <span class="text-slate-500 text-xs">#<?= $o['id'] ?></span>
                     <?= htmlspecialchars($o['cliente']) ?>
                 </div>
-                <div class="text-xs text-gray-600"><?= $o['total_itens'] ?> item(s) · <?= formatarData($o['criado_em']) ?></div>
+                <div class="text-xs text-slate-400"><?= $o['total_itens'] ?> item(s) · <?= formatarData($o['criado_em']) ?></div>
             </div>
             <div class="flex items-center gap-3">
                 <span class="text-blue-400 font-bold font-display"><?= formatarDinheiro($o['total']) ?></span>
-                <a href="/oficina_ac/impressao/orcamento_impressao.php?id=<?= $o['id'] ?>" target="_blank" class="text-blue-400 hover:text-blue-300 text-xs">🖨️</a>
-                <a href="?excluir=<?= $o['id'] ?>" class="text-red-400 hover:text-red-300 text-xs" onclick="return confirm('Excluir orçamento?')">🗑️</a>
+                <a href="/oficina_ac/impressao/orcamento_impressao.php?id=<?= $o['id'] ?>" target="_blank" class="text-blue-600 hover:text-blue-800 text-xs"><i class="fa-solid fa-print"></i></a>
+                <a href="?excluir=<?= $o['id'] ?>" class="text-red-500 hover:text-red-700 text-xs" onclick="return confirm('Excluir orçamento?')"><i class="fa-solid fa-trash"></i></a>
             </div>
         </div>
         <?php endwhile; ?>
@@ -185,15 +193,15 @@ function oRenderItens() {
     const btn = document.getElementById('oBtnFinalizar');
     let total = 0;
     if (oItens.length === 0) {
-        lista.innerHTML = '<div class="text-center text-gray-600 text-sm py-4">Nenhum item adicionado</div>';
+        lista.innerHTML = '<div class="text-center text-slate-500 text-sm py-4">Nenhum item adicionado</div>';
         hidden.innerHTML = ''; btn.disabled = true; btn.classList.add('opacity-50','cursor-not-allowed');
         document.getElementById('oTotal').textContent = 'R$ 0,00'; return;
     }
     lista.innerHTML = oItens.map((item, i) => {
         total += item.subtotal;
-        return `<div class="flex items-center justify-between px-3 py-2 rounded-lg" style="background:#0f1117;border:1px solid #2a2d3a;">
-            <div><div class="text-sm text-gray-300">${item.nome}</div><div class="text-xs text-gray-600">${item.quantidade}x R$ ${item.valor_unitario.toFixed(2).replace('.',',')}</div></div>
-            <div class="flex items-center gap-3"><span class="text-blue-400 font-bold text-sm">R$ ${item.subtotal.toFixed(2).replace('.',',')}</span><button type="button" onclick="oRemoverItem(${i})" class="text-red-400 text-xs">✕</button></div>
+        return `<div class="flex items-center justify-between px-3 py-2 rounded-lg" style="background:#f0f6ff;border:1px solid #c0d8ef;">
+            <div><div class="text-sm text-slate-600">${item.nome}</div><div class="text-xs text-slate-400">${item.quantidade}x R$ ${item.valor_unitario.toFixed(2).replace('.',',')}</div></div>
+            <div class="flex items-center gap-3"><span class="text-blue-400 font-bold text-sm">R$ ${item.subtotal.toFixed(2).replace('.',',')}</span><button type="button" onclick="oRemoverItem(${i})" class="text-red-400 text-xs"><i class="fa-solid fa-xmark"></i></button></div>
         </div>`;
     }).join('');
     hidden.innerHTML = oItens.map((item, i) => `
@@ -217,22 +225,22 @@ if (isset($_GET['orc_concluido']) && isset($_SESSION['orc_sucesso'])) {
 
 <?php if ($orcSucesso): ?>
 <div id="modalSucesso" class="fixed inset-0 z-50 flex items-center justify-center" style="background:rgba(0,0,0,0.7);">
-    <div class="rounded-2xl p-8 w-full max-w-md text-center shadow-2xl" style="background:#1a1d27; border:1px solid #2a2d3a;">
-        <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5 text-4xl" style="background:#052e16;">
-            ✅
+    <div class="rounded-2xl p-8 w-full max-w-md text-center shadow-2xl" style="background:#ffffff; border:1px solid #2a2d3a;">
+        <div class="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5 text-4xl" style="background:#dcfce7;">
+            <i class="fa-solid fa-circle-check text-green-600 text-4xl"></i>
         </div>
-        <h2 class="font-display text-3xl font-bold text-white mb-2">Orçamento Concluído!</h2>
-        <p class="text-gray-400 mb-1">Orçamento <strong class="text-white">#<?= $orcSucesso['id'] ?></strong> criado com sucesso.</p>
+        <h2 class="font-display text-3xl font-bold text-slate-800 mb-2">Orçamento Concluído!</h2>
+        <p class="text-slate-500 mb-1">Orçamento <strong class="text-slate-800">#<?= $orcSucesso['id'] ?></strong> criado com sucesso.</p>
         <p class="text-green-400 font-display text-2xl font-bold mb-6">R$ <?= $orcSucesso['total'] ?></p>
         <div class="flex gap-3 justify-center">
             <a href="/oficina_ac/impressao/orcamento_impressao.php?id=<?= $orcSucesso['id'] ?>" target="_blank"
                class="flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white text-sm"
                style="background:linear-gradient(135deg,#1e40af,#2563eb);">
-                🖨️ Imprimir Orçamento
+                <i class="fa-solid fa-print"></i> Imprimir Orçamento
             </a>
             <button onclick="document.getElementById('modalSucesso').remove()"
-               class="px-6 py-3 rounded-xl font-semibold text-sm text-gray-300 hover:text-white transition-colors"
-               style="background:#0f1117; border:1px solid #2a2d3a;">
+               class="px-6 py-3 rounded-xl font-semibold text-sm text-slate-600 hover:text-white transition-colors"
+               style="background:#f0f6ff; border:1px solid #c0d8ef;">
                 Fechar
             </button>
         </div>
@@ -240,4 +248,96 @@ if (isset($_GET['orc_concluido']) && isset($_SESSION['orc_sucesso'])) {
 </div>
 <?php endif; ?>
 
+
+<style>
+/* Autocomplete cliente */
+.autocomplete-wrap { position: relative; }
+.autocomplete-list {
+    position: absolute; top: 100%; left: 0; right: 0; z-index: 999;
+    background: #fff; border: 1px solid #bfdbfe; border-top: none;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 8px 24px rgba(25,118,210,0.12);
+    max-height: 220px; overflow-y: auto;
+}
+.autocomplete-item {
+    padding: 9px 14px; cursor: pointer; display: flex;
+    align-items: center; gap-y: 2px; flex-direction: column;
+    align-items: flex-start; border-bottom: 1px solid #e8f1fb;
+    transition: background 0.12s;
+}
+.autocomplete-item:last-child { border-bottom: none; }
+.autocomplete-item:hover, .autocomplete-item.active { background: #eff6ff; }
+.autocomplete-item .ac-nome { font-size: 13px; font-weight: 600; color: #1e293b; }
+.autocomplete-item .ac-info { font-size: 11px; color: #64748b; }
+.autocomplete-item .ac-badge {
+    font-size: 10px; background: #dbeafe; color: #1565c0;
+    padding: 1px 6px; border-radius: 99px; margin-left: 6px; font-weight: 600;
+}
+.autocomplete-empty { padding: 10px 14px; font-size: 12px; color: #94a3b8; }
+</style>
+
+<script>
+function initClienteAutocomplete(inputId, labelId) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    const wrap = input.parentElement;
+    wrap.style.position = 'relative';
+    let list = null, activeIdx = -1, debounceTimer = null;
+
+    function closeList() {
+        if (list) { list.remove(); list = null; }
+        activeIdx = -1;
+    }
+
+    function buildList(clientes) {
+        closeList();
+        if (!clientes.length) {
+            list = document.createElement('div');
+            list.className = 'autocomplete-list';
+            list.innerHTML = '<div class="autocomplete-empty"><i class="fa-solid fa-magnifying-glass mr-1"></i>Nenhum cliente encontrado — continue digitando para usar o nome livre</div>';
+            wrap.appendChild(list);
+            return;
+        }
+        list = document.createElement('div');
+        list.className = 'autocomplete-list';
+        clientes.forEach((c, i) => {
+            const item = document.createElement('div');
+            item.className = 'autocomplete-item';
+            const extra = [c.telefone, c.cpf_cnpj].filter(Boolean).join(' · ');
+            item.innerHTML = `<div class="ac-nome">${c.nome}<span class="ac-badge"><i class="fa-solid fa-user mr-0.5"></i>Cadastrado</span></div>${extra ? '<div class="ac-info">'+extra+'</div>' : ''}`;
+            item.addEventListener('mousedown', e => {
+                e.preventDefault();
+                input.value = c.nome;
+                closeList();
+            });
+            list.appendChild(item);
+        });
+        wrap.appendChild(list);
+    }
+
+    input.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        const q = input.value.trim();
+        if (q.length < 1) { closeList(); return; }
+        debounceTimer = setTimeout(() => {
+            fetch('/oficina_ac/ajax/buscar_clientes.php?q=' + encodeURIComponent(q))
+                .then(r => r.json())
+                .then(data => buildList(data))
+                .catch(() => closeList());
+        }, 220);
+    });
+
+    input.addEventListener('keydown', e => {
+        if (!list) return;
+        const items = list.querySelectorAll('.autocomplete-item');
+        if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(activeIdx+1, items.length-1); items.forEach((it,i)=>it.classList.toggle('active',i===activeIdx)); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(activeIdx-1, 0); items.forEach((it,i)=>it.classList.toggle('active',i===activeIdx)); }
+        else if (e.key === 'Enter' && activeIdx >= 0) { e.preventDefault(); input.value = items[activeIdx].querySelector('.ac-nome').childNodes[0].textContent.trim(); closeList(); }
+        else if (e.key === 'Escape') closeList();
+    });
+
+    document.addEventListener('click', e => { if (!wrap.contains(e.target)) closeList(); });
+}
+</script>
+<script>initClienteAutocomplete('inputClienteOrc');</script>
 <?php include '../includes/footer.php'; ?>

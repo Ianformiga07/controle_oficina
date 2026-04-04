@@ -43,7 +43,7 @@ include '../includes/header.php';
 <div class="card rounded-xl p-4 mb-6">
     <form method="GET" class="flex flex-wrap gap-3 items-end">
         <div>
-            <label class="block text-xs text-gray-500 mb-1">Tipo</label>
+            <label class="block text-xs text-slate-500 mb-1">Tipo</label>
             <select name="tipo" class="px-3 py-2 rounded-lg text-sm w-36">
                 <option value="">Todos</option>
                 <option value="entrada" <?= $filtroTipo=='entrada'?'selected':'' ?>>Entrada</option>
@@ -51,29 +51,29 @@ include '../includes/header.php';
             </select>
         </div>
         <div>
-            <label class="block text-xs text-gray-500 mb-1">Peça</label>
+            <label class="block text-xs text-slate-500 mb-1">Peça</label>
             <input type="text" name="peca" value="<?= htmlspecialchars($filtroPeca) ?>" placeholder="Nome ou código..."
                 class="px-3 py-2 rounded-lg text-sm w-48">
         </div>
         <div>
-            <label class="block text-xs text-gray-500 mb-1">Data</label>
+            <label class="block text-xs text-slate-500 mb-1">Data</label>
             <input type="date" name="data" value="<?= htmlspecialchars($filtroData) ?>"
                 class="px-3 py-2 rounded-lg text-sm">
         </div>
         <button type="submit" class="btn-primary px-5 py-2 rounded-lg text-sm text-white font-medium">Filtrar</button>
-        <a href="/oficina_ac/pages/historico.php" class="px-5 py-2 rounded-lg text-sm text-gray-400 hover:text-white" style="background:#1e2130;">Limpar</a>
+        <a href="/oficina_ac/pages/historico.php" class="px-5 py-2 rounded-lg text-sm text-slate-600 hover:text-slate-900" style="background:#f1f5f9; border:1px solid #cbd5e1;">Limpar</a>
     </form>
 </div>
 
 <!-- Tabela -->
 <div class="card rounded-xl overflow-hidden">
-    <div class="px-5 py-4 border-b" style="border-color:#2a2d3a;">
-        <h2 class="font-display text-lg font-bold text-white">Histórico de Movimentações</h2>
+    <div class="px-5 py-4 border-b" style="border-color:#d1e3f5;">
+        <h2 class="font-display text-lg font-bold text-slate-800">Histórico de Movimentações</h2>
     </div>
     <div class="overflow-x-auto">
     <table class="w-full text-sm">
         <thead>
-            <tr class="text-left text-xs text-gray-500 uppercase tracking-wider">
+            <tr class="text-left text-xs text-slate-500 uppercase tracking-wider">
                 <th class="px-5 py-3">#</th>
                 <th class="px-5 py-3">Tipo</th>
                 <th class="px-5 py-3">Peça</th>
@@ -90,27 +90,27 @@ include '../includes/header.php';
             $total++;
         ?>
         <tr>
-            <td class="px-5 py-3 text-gray-600 text-xs"><?= $m['id'] ?></td>
+            <td class="px-5 py-3 text-slate-500 text-xs"><?= $m['id'] ?></td>
             <td class="px-5 py-3">
                 <span class="px-2 py-0.5 rounded text-xs font-medium
-                    <?= $m['tipo']=='entrada' ? 'bg-green-900 text-green-400' : 'bg-red-900 text-red-400' ?>">
-                    <?= $m['tipo']=='entrada' ? '▲ Entrada' : '▼ Saída' ?>
+                    <?= $m['tipo']=='entrada' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' ?>">
+                    <?= $m['tipo']=='entrada' ? '<i class="fa-solid fa-arrow-up me-1"></i>Entrada' : '<i class="fa-solid fa-arrow-down me-1"></i>Saída' ?>
                 </span>
             </td>
             <td class="px-5 py-3">
-                <div class="text-gray-200"><?= htmlspecialchars($m['peca_nome']) ?></div>
-                <div class="text-xs text-gray-600 font-mono"><?= htmlspecialchars($m['codigo']) ?></div>
+                <div class="text-slate-700"><?= htmlspecialchars($m['peca_nome']) ?></div>
+                <div class="text-xs text-slate-500 font-mono"><?= htmlspecialchars($m['codigo']) ?></div>
             </td>
             <td class="px-5 py-3 text-center font-bold <?= $m['tipo']=='entrada' ? 'text-green-400' : 'text-red-400' ?>">
                 <?= $m['tipo']=='entrada' ? '+' : '-' ?><?= $m['quantidade'] ?>
             </td>
-            <td class="px-5 py-3 text-gray-500 text-xs"><?= htmlspecialchars($m['observacao'] ?: '—') ?></td>
-            <td class="px-5 py-3 text-gray-500 text-xs"><?= htmlspecialchars($m['usuario_nome'] ?? '—') ?></td>
-            <td class="px-5 py-3 text-gray-500 text-xs"><?= formatarData($m['criado_em']) ?></td>
+            <td class="px-5 py-3 text-slate-500 text-xs"><?= htmlspecialchars($m['observacao'] ?: '—') ?></td>
+            <td class="px-5 py-3 text-slate-500 text-xs"><?= htmlspecialchars($m['usuario_nome'] ?? '—') ?></td>
+            <td class="px-5 py-3 text-slate-500 text-xs"><?= formatarData($m['criado_em']) ?></td>
         </tr>
         <?php endwhile; ?>
         <?php if ($total === 0): ?>
-        <tr><td colspan="7" class="px-5 py-8 text-center text-gray-600">Nenhuma movimentação encontrada.</td></tr>
+        <tr><td colspan="7" class="px-5 py-8 text-center text-slate-400">Nenhuma movimentação encontrada.</td></tr>
         <?php endif; ?>
         </tbody>
     </table>

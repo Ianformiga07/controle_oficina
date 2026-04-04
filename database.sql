@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     nome VARCHAR(100) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
+    perfil ENUM('admin','vendedor') NOT NULL DEFAULT 'vendedor',
     criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -87,8 +88,8 @@ CREATE TABLE IF NOT EXISTS itens_orcamento (
 );
 
 -- Usuário padrão: admin / admin123
-INSERT INTO usuarios (nome, email, senha) VALUES
-('Administrador', 'admin@oficina.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+INSERT INTO usuarios (nome, email, senha, perfil) VALUES
+('Administrador', 'admin@oficina.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin');
 
 -- Peças de exemplo
 INSERT INTO pecas (nome, codigo, descricao, quantidade, estoque_minimo, valor_compra, valor_venda) VALUES
